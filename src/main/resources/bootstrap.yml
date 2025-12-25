@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: GasUnit  # 您的应用名，也是将来在Nacos中注册的服务名
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 10.88.148.226:8848  # 请替换为您的Nacos服务器地址
+        namespace: public  # 可选，默认为public。用于隔离不同环境（如dev, test）
+        username: nacos   # 添加用户名
+        password: nacos   # 添加密码
+      config:
+        server-addr: 10.88.148.226:8848  # 请替换为您的Nacos服务器地址
+        username: nacos   # 添加用户名
+        password: nacos   # 添加密码
+        namespace: public  # 可选，默认为public。建议与discovery保持一致
+        file-extension: yaml  # 指定在Nacos上配置文件的格式，如yaml, properties
+#        name: GasUnit
+        group: DEFAULT_GROUP  # 可选，配置分组，默认为DEFAULT_GROUP
+        import:
+          - optional:nacos:${spring.application.name}.${spring.cloud.nacos.config.file-extension}?refreshEnabled=true
+
+
